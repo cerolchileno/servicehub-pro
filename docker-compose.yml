@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    container_name: servicehub_backend
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - JWT_SECRET=servicehub_super_secret
+      - JWT_EXPIRES_IN=8h
+      - CORS_ORIGIN=http://localhost:8080
+    networks:
+      - servicehub_net
+
+  frontend:
+    build: ./frontend
+    container_name: servicehub_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - servicehub_net
+
+networks:
+  servicehub_net:
+    driver: bridge

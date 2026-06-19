@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.18), transparent 34rem),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 28rem),
+    #020617;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-card {
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(15,23,42,0.72);
+  box-shadow: 0 24px 80px rgba(2,6,23,0.35);
+  backdrop-filter: blur(18px);
+}
